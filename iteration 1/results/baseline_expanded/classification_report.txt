@@ -1,0 +1,11 @@
+CNN Baseline Classification Report
+========================================
+
+              precision    recall  f1-score   support
+
+        REAL     0.9641    0.9304    0.9469      2542
+        FAKE     0.9289    0.9633    0.9458      2400
+
+    accuracy                         0.9464      4942
+   macro avg     0.9465    0.9469    0.9464      4942
+weighted avg     0.9470    0.9464    0.9464      4942

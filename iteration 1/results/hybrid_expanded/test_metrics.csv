@@ -1,0 +1,10 @@
+metric,value
+accuracy,0.96
+precision_fake,0.96
+recall_fake,0.96
+f1_fake,0.96
+roc_auc,0.9952
+true_real_pred_real,72
+true_real_pred_fake,3
+true_fake_pred_real,3
+true_fake_pred_fake,72

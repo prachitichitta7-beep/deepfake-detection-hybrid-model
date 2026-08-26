@@ -1,0 +1,11 @@
+Hybrid CNN-Transformer Classification Report
+=============================================
+
+              precision    recall  f1-score   support
+
+        REAL     0.9600    0.9600    0.9600        75
+        FAKE     0.9600    0.9600    0.9600        75
+
+    accuracy                         0.9600       150
+   macro avg     0.9600    0.9600    0.9600       150
+weighted avg     0.9600    0.9600    0.9600       150

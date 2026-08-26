@@ -1,0 +1,5 @@
+epoch,train_loss,train_accuracy,validation_loss,validation_accuracy,cnn_learning_rate,transformer_learning_rate,epoch_seconds
+1,0.062096,98.8571,0.185687,96.6667,1e-05,0.0001,368.92
+2,0.064956,98.8571,0.192457,96.6667,1e-05,0.0001,356.76
+3,0.062544,99.2857,0.185343,96.6667,1e-05,0.0001,351.91
+4,0.030797,99.5714,0.36633,95.3333,1e-05,0.0001,351.4

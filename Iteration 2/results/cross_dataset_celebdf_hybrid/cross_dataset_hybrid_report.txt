@@ -1,0 +1,70 @@
+HYBRID CROSS-DATASET EVALUATION REPORT
+=================================================================
+
+Training dataset: FaceForensics++ C23
+External test dataset: Celeb-DF v2 balanced subset
+Model: EfficientNet-B0 + Temporal Transformer
+Retraining on Celeb-DF: NO
+Sequence length: 10
+Checkpoint: hybrid_ffpp_best.pth
+Checkpoint epoch: 2
+External test videos: 356
+Real videos: 178
+Fake videos: 178
+Sequences evaluated: 709
+
+PRIMARY RESULT — VIDEO LEVEL
+-----------------------------------------------------------------
+Accuracy: 61.80%
+Balanced Accuracy: 61.80%
+ROC-AUC: 66.60%
+
+REAL CLASS METRICS
+Precision: 62.80%
+Recall: 57.87%
+F1-score: 60.23%
+
+FAKE CLASS METRICS
+Precision: 60.94%
+Recall: 65.73%
+F1-score: 63.24%
+
+VIDEO CONFUSION MATRIX
+-----------------------------------------------------------------
+                         Predicted
+                    Real        Fake
+Actual Real         103         75
+Actual Fake         61          117
+
+VIDEO CLASSIFICATION REPORT
+-----------------------------------------------------------------
+              precision    recall  f1-score   support
+
+        Real     0.6280    0.5787    0.6023       178
+        Fake     0.6094    0.6573    0.6324       178
+
+    accuracy                         0.6180       356
+   macro avg     0.6187    0.6180    0.6174       356
+weighted avg     0.6187    0.6180    0.6174       356
+
+
+SECONDARY RESULT — SEQUENCE LEVEL
+-----------------------------------------------------------------
+Sequence Accuracy: 61.64%
+Sequence Balanced Accuracy: 61.62%
+Sequence ROC-AUC: 66.45%
+
+              precision    recall  f1-score   support
+
+        Real     0.6246    0.5751    0.5988       353
+        Fake     0.6094    0.6573    0.6324       356
+
+    accuracy                         0.6164       709
+   macro avg     0.6170    0.6162    0.6156       709
+weighted avg     0.6170    0.6164    0.6157       709
+
+
+INTERPRETATION
+-----------------------------------------------------------------
+This experiment measures cross-dataset generalisation. The hybrid model was trained only on FaceForensics++ C23 and evaluated on unseen Celeb-DF v2 videos without retraining or fine-tuning.
+Sequence predictions are averaged within each source video to produce one final video-level prediction. Video-level metrics are treated as the primary cross-dataset result.

@@ -1,0 +1,66 @@
+FACEFORENSICS++ CNN BASELINE EVALUATION REPORT
+============================================================
+
+Dataset: FaceForensics++ C23 held-out test split
+Model: EfficientNet-B0 CNN baseline
+Checkpoint: efficientnet_ffpp_best.pth
+Checkpoint epoch: 2
+Checkpoint validation accuracy: 77.05%
+Total test samples: 5960
+
+LABEL DEFINITIONS
+------------------------------------------------------------
+Real = authentic, non-manipulated face crop
+Fake = manipulated/deepfake face crop
+
+OVERALL RESULTS
+------------------------------------------------------------
+Accuracy:          78.91%
+Precision (Fake):  78.64%
+Recall (Fake):     78.99%
+F1-score (Fake):   78.81%
+ROC-AUC:           87.16%
+
+PREDICTION SUMMARY
+------------------------------------------------------------
+Correct predictions:   4703 / 5960
+Incorrect predictions: 1257 / 5960
+
+REAL CLASS RESULTS
+------------------------------------------------------------
+Total Real samples: 3000
+Correctly predicted as Real: 2365
+Incorrectly predicted as Fake: 635
+Real-class accuracy: 78.83%
+
+FAKE CLASS RESULTS
+------------------------------------------------------------
+Total Fake samples: 2960
+Correctly predicted as Fake: 2338
+Incorrectly predicted as Real: 622
+Fake-class accuracy: 78.99%
+
+CONFUSION MATRIX
+------------------------------------------------------------
+                         Predicted
+                    Real        Fake
+Actual Real         2365        635
+Actual Fake         622         2338
+
+INTERPRETATION
+------------------------------------------------------------
+The model correctly classified 4703 of 5960 test face crops, resulting in an overall accuracy of 78.91%.
+Of the 3000 authentic face crops, 2365 were correctly identified as Real and 635 were incorrectly classified as Fake.
+Of the 2960 manipulated face crops, 2338 were correctly detected as Fake and 622 were incorrectly classified as Real.
+The model achieved an ROC-AUC of 87.16%.
+
+CLASSIFICATION REPORT
+------------------------------------------------------------
+              precision    recall  f1-score   support
+
+        Real     0.7918    0.7883    0.7900      3000
+        Fake     0.7864    0.7899    0.7881      2960
+
+    accuracy                         0.7891      5960
+   macro avg     0.7891    0.7891    0.7891      5960
+weighted avg     0.7891    0.7891    0.7891      5960

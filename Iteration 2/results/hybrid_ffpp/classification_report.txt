@@ -1,0 +1,78 @@
+FACEFORENSICS++ HYBRID MODEL EVALUATION REPORT
+============================================================
+
+Dataset: FaceForensics++ C23 held-out test split
+Model: EfficientNet-B0 + Temporal Transformer
+Checkpoint: hybrid_ffpp_best.pth
+Checkpoint epoch: 2
+Checkpoint validation accuracy: 86.05%
+Sequence length: 10
+Total test sequences: 596
+
+LABEL DEFINITIONS
+------------------------------------------------------------
+Real = sequence from authentic FaceForensics++ video
+Fake = sequence from manipulated/deepfake FaceForensics++ video
+
+OVERALL RESULTS
+------------------------------------------------------------
+Accuracy:             86.58%
+ROC-AUC:              93.31%
+
+REAL CLASS METRICS
+------------------------------------------------------------
+Precision (Real):     86.91%
+Recall (Real):        86.33%
+F1-score (Real):      86.62%
+
+FAKE CLASS METRICS
+------------------------------------------------------------
+Precision (Fake):     86.24%
+Recall (Fake):        86.82%
+F1-score (Fake):      86.53%
+
+PREDICTION SUMMARY
+------------------------------------------------------------
+Correct predictions:   516 / 596
+Incorrect predictions: 80 / 596
+
+REAL CLASS RESULTS
+------------------------------------------------------------
+Total Real sequences: 300
+Correctly predicted as Real: 259
+Incorrectly predicted as Fake: 41
+Real-class accuracy: 86.33%
+
+FAKE CLASS RESULTS
+------------------------------------------------------------
+Total Fake sequences: 296
+Correctly predicted as Fake: 257
+Incorrectly predicted as Real: 39
+Fake-class accuracy: 86.82%
+
+CONFUSION MATRIX
+------------------------------------------------------------
+                         Predicted
+                    Real        Fake
+Actual Real         259         41
+Actual Fake         39          257
+
+INTERPRETATION
+------------------------------------------------------------
+The hybrid model correctly classified 516 of 596 held-out FaceForensics++ sequences, resulting in an overall accuracy of 86.58%.
+For the Real class, precision was 86.91%, recall was 86.33%, and F1-score was 86.62%.
+For the Fake class, precision was 86.24%, recall was 86.82%, and F1-score was 86.53%.
+Of the 300 authentic sequences, 259 were correctly classified as Real and 41 were incorrectly classified as Fake.
+Of the 296 manipulated sequences, 257 were correctly classified as Fake and 39 were incorrectly classified as Real.
+The model achieved an ROC-AUC of 93.31%.
+
+CLASSIFICATION REPORT
+------------------------------------------------------------
+              precision    recall  f1-score   support
+
+        Real     0.8691    0.8633    0.8662       300
+        Fake     0.8624    0.8682    0.8653       296
+
+    accuracy                         0.8658       596
+   macro avg     0.8658    0.8658    0.8658       596
+weighted avg     0.8658    0.8658    0.8658       596

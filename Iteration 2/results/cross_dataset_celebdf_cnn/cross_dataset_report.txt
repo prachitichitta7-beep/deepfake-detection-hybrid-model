@@ -1,0 +1,69 @@
+CROSS-DATASET EVALUATION REPORT
+=================================================================
+
+Training dataset: FaceForensics++ C23
+External test dataset: Celeb-DF v2 balanced subset
+Model: EfficientNet-B0 CNN
+Retraining on Celeb-DF: NO
+Checkpoint: efficientnet_ffpp_best.pth
+Checkpoint epoch: 2
+External test videos: 356
+Real videos: 178
+Fake videos: 178
+Face crops evaluated: 7117
+
+PRIMARY RESULT — VIDEO LEVEL
+-----------------------------------------------------------------
+Accuracy: 64.33%
+Balanced Accuracy: 64.33%
+ROC-AUC: 70.08%
+
+REAL CLASS METRICS
+Precision: 63.78%
+Recall: 66.29%
+F1-score: 65.01%
+
+FAKE CLASS METRICS
+Precision: 64.91%
+Recall: 62.36%
+F1-score: 63.61%
+
+VIDEO CONFUSION MATRIX
+-----------------------------------------------------------------
+                         Predicted
+                    Real        Fake
+Actual Real         118         60
+Actual Fake         67          111
+
+VIDEO CLASSIFICATION REPORT
+-----------------------------------------------------------------
+              precision    recall  f1-score   support
+
+        Real     0.6378    0.6629    0.6501       178
+        Fake     0.6491    0.6236    0.6361       178
+
+    accuracy                         0.6433       356
+   macro avg     0.6435    0.6433    0.6431       356
+weighted avg     0.6435    0.6433    0.6431       356
+
+
+SECONDARY RESULT — CROP LEVEL
+-----------------------------------------------------------------
+Crop Accuracy: 59.76%
+Crop Balanced Accuracy: 59.76%
+Crop ROC-AUC: 63.51%
+
+              precision    recall  f1-score   support
+
+        Real     0.5951    0.6098    0.6023      3557
+        Fake     0.6002    0.5854    0.5927      3560
+
+    accuracy                         0.5976      7117
+   macro avg     0.5976    0.5976    0.5975      7117
+weighted avg     0.5976    0.5976    0.5975      7117
+
+
+INTERPRETATION
+-----------------------------------------------------------------
+This experiment evaluates cross-dataset generalisation. The EfficientNet-B0 model was trained only on FaceForensics++ C23 and was evaluated on Celeb-DF v2 without retraining or fine-tuning.
+Video-level metrics are treated as the primary result because multiple face crops originate from the same source video and should not be treated as fully independent test samples.

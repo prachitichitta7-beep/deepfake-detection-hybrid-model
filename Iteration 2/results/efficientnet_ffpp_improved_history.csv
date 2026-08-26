@@ -1,0 +1,2 @@
+epoch,train_loss,train_accuracy,val_loss,val_accuracy,backbone_lr,classifier_lr,epoch_minutes
+1,0.6313137327158989,64.2994927484461,0.6211312442257344,65.72754391779914,1e-05,0.0001,33.34988434712092
